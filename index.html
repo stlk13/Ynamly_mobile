@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ynamly Mobile | Telefon Söwdasy we Kredit</title>
+    <style>
+        :root {
+            --bg: #090d16;
+            --surface: #111827;
+            --surface-2: #172033;
+            --border: rgba(255, 255, 255, 0.09);
+            --accent: #00e5a8;
+            --accent-2: #38bdf8;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.12), transparent 40%),
+                radial-gradient(circle at 15% 15%, rgba(0, 229, 168, 0.10), transparent 35%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            min-height: 100vh;
+        }
+
+        .wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 24px 18px 60px;
+        }
+
+        /* Üst Bar */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 28px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-sub {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .top-cta {
+            background: var(--accent);
+            color: #041711;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 10px 16px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        /* Hero Alanı */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 20px;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 22px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(0, 229, 168, 0.1);
+            border: 1px solid rgba(0, 229, 168, 0.25);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 0.96rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #041711;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+        }
+
+        .btn-ghost {
+            background: var(--surface-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+        }
+
+        .quick-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .quick-card h2 {
+            font-size: 0.92rem;
+            color: var(--accent-2);
+            margin-bottom: 12px;
+        }
+
+        .quick-row {
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.86rem;
+        }
+
+        .quick-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .quick-row span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.76rem;
+        }
+
+        /* Başlıklar */
+        .sec-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 28px 0 14px;
+        }
+
+        /* Hizmetler */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* İletişim */
+        .contact {
+            margin-top: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+        }
+
+        .contact-head {
+            margin-bottom: 16px;
+        }
+
+        .contact-head h2 {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-head p {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        .phones {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .phone-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .phone-box a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .phone-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mini-btn {
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .mini-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        footer a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(70px);
+            background: var(--accent);
+            color: #041711;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 10px 18px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: 0.25s ease;
+            z-index: 50;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 720px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .phones {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a href="#" class="brand">
+                <img src="logo.png" alt="Ynamly Mobile" onerror="this.style.display='none'">
+                <div>
+                    <span class="brand-name">Ynamly Mobile</span>
+                    <span class="brand-sub">Telefon söwdasy we hyzmatlary</span>
+                </div>
+            </a>
+            <a href="#habarlasmak" class="top-cta">Jaň ediň</a>
+        </header>
+
+        <section class="hero">
+            <div>
+                <span class="tag">Täze we 2-nji el</span>
+                <h1>Täze smartfonlar we ulanylan telefonlaryň söwdasy</h1>
+                <p>
+                    Täze modelleri amatly nyrhdan hödürleýäris, ulanylan telefonyňyzy ýagdaýyna görä
+                    açyk we adalatly baha bilen bahalandyrýarys.
+                </p>
+                <div class="hero-actions">
+                    <a href="tel:+99365414042" class="btn-primary">+993 65 41-40-42</a>
+                    <a href="#hyzmatlar" class="btn-ghost">Hyzmatlary gör</a>
+                </div>
+            </div>
+
+            <aside class="quick-card">
+                <h2>Gysga maglumat</h2>
+                <div class="quick-row">
+                    <span>İş wagty</span>
+                    Her gün: 09:00 – 21:00
+                </div>
+                <div class="quick-row">
+                    <span>Kredit (Garaşaryna)</span>
+                    Şertleri jaňda anyklaň
+                </div>
+                <div class="quick-row">
+                    <span>Salgy</span>
+                    [teke bazara golay ayly agsam " Ynamly mobile "]
+                </div>
+            </aside>
+        </section>
+
+        <h2 id="hyzmatlar" class="sec-title">Hyzmatlarymyz</h2>
+        <div class="grid">
+            <article class="card">
+                <h3>Täze telefonlar</h3>
+                <p>Gündelik ulanyşa we ýokary öndürijilige niýetlenen smartfonlaryň saýlawy we ýerinde barlap görmek mümkinçiligi.</p>
+            </article>
+
+            <article class="card">
+                <h3>2-nji el alyş-çalyş</h3>
+                <p>Köne ýa-da ulanylan telefonyňyzy batareýasyna, ekranyna we daşky ýagdaýyna seredip, şol bada bahalandyrýarys.</p>
+            </article>
+
+            <article class="card">
+                <h3>Kredit mümkinçiligi</h3>
+                <p>Saýlan modeliňize görä garaşaryna töleg şertlerini gepleşip, býujetiňize laýyk çözgüt tapmaga kömek edýäris.</p>
+            </article>
+
+            <article class="card">
+                <h3>Göni maslahat</h3>
+                <p>Kamera, batareýa ýa-da ýat göwrümi boýunça gereksiz model däl-de, size hakykatdan ýaraýan telefony saýlaýarys.</p>
+            </article>
+        </div>
+
+        <section id="habarlasmak" class="contact">
+            <div class="contact-head">
+                <h2>Habarlaşmak üçin belgiler</h2>
+                <p>Göni jaň edip bilersiňiz ýa-da belgini göçürip ulanyp bilersiňiz.</p>
+            </div>
+
+            <div class="phones">
+                <div class="phone-box">
+                    <a href="tel:+99365414042">+993 65 41-40-42</a>
+                    <div class="phone-actions">
+                        <a href="tel:+99365414042" class="mini-btn">Jaň et</a>
+                        <button type="button" class="mini-btn" onclick="copyPhone('+99365414042')">Göçür</button>
+                    </div>
+                </div>
+
+                <div class="phone-box">
+                    <a href="tel:204075">20-40-75</a>
+                    <div class="phone-actions">
+                        <a href="tel:204075" class="mini-btn">Jaň et</a>
+                        <button type="button" class="mini-btn" onclick="copyPhone('204075')">Göçür</button>
+                    </div>
+                </div>
+
+                <div class="phone-box">
+                    <a href="tel:204076">20-40-76</a>
+                    <div class="phone-actions">
+                        <a href="tel:204076" class="mini-btn">Jaň et</a>
+                        <button type="button" class="mini-btn" onclick="copyPhone('204076')">Göçür</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 Ynamly Mobile</span>
+            <a href="https://www.tiktok.com/@ynamly_mobile" target="_blank" rel="noopener noreferrer">TikTok: @ynamly_mobile</a>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast">Göçürildi</div>
+
+    <script>
+        function notify(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+        }
+
+        async function copyPhone(value) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(value);
+                } else {
+                    const input = document.createElement("input");
+                    input.value = value;
+                    document.body.appendChild(input);
+                    input.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(input);
+                }
+                notify(value + " göçürildi");
+            } catch {
+                notify("Göçürip bolmady");
+            }
+        }
+    </script>
+</body>
+</html>
